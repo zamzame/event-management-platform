@@ -1,4 +1,20 @@
 <section class="page-container profile">
   <h1>Profile</h1>
-   <p>User profile information will be displayed here.</p>
+  <div class="profile-card">
+    <div class="avatar">JD</div>
+    <div>
+      <h2>John Doe</h2>
+      <p>john@example.com</p>
+      <p>Sample user for this course project</p>
+    </div>
+  </div>
+  <div class="settings">
+    <h2>Appearance</h2>
+    <p>
+      Current theme: <strong>{{ themeService.isDarkMode() ? 'Dark' : 'Light' }}</strong>
+    </p>
+    <button type="button" (click)="themeService.toggleTheme()">
+      Switch to {{ themeService.isDarkMode() ? 'Light' : 'Dark' }} Mode
+    </button>
+  </div>
 </section>
