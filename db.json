@@ -1,0 +1,137 @@
+{
+  "events": [
+    {
+      "id": "1",
+      "title": "Angular Community Conference",
+      "description": "A full-day event for developers learning Angular and TypeScript.",
+      "category": "Technology",
+      "date": "2026-07-25",
+      "time": "09:00 AM",
+      "location": "Toronto, ON",
+      "venue": "Metro Convention Centre",
+      "image": "https://picsum.photos/seed/angular/800/400",
+      "organizerName": "Tech Events Canada",
+      "ticketTypes": [
+        {
+          "id": "1",
+          "name": "General",
+          "price": 49,
+          "available": 120
+        },
+        {
+          "id": "2",
+          "name": "VIP",
+          "price": 129,
+          "available": 25
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Summer Music Festival",
+      "description": "An outdoor evening of local bands, food, and community activities.",
+      "category": "Music",
+      "date": "2026-08-08",
+      "time": "05:00 PM",
+      "location": "Mississauga, ON",
+      "venue": "Celebration Square",
+      "image": "https://picsum.photos/seed/music/800/400",
+      "organizerName": "City Sounds",
+      "ticketTypes": [
+        {
+          "id": "1",
+          "name": "General",
+          "price": 35,
+          "available": 300
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Community Fun Run",
+      "description": "A welcoming five-kilometre run for all experience levels.",
+      "category": "Sports",
+      "date": "2026-08-16",
+      "time": "08:00 AM",
+      "location": "Toronto, ON",
+      "venue": "High Park",
+      "image": "https://picsum.photos/seed/run/800/400",
+      "organizerName": "Active Toronto",
+      "ticketTypes": [
+        {
+          "id": "1",
+          "name": "Participant",
+          "price": 0,
+          "available": 200
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Modern Art Workshop",
+      "description": "Create a guided canvas painting and learn basic colour techniques.",
+      "category": "Arts",
+      "date": "2026-09-12",
+      "time": "01:00 PM",
+      "location": "Oakville, ON",
+      "venue": "Lakeside Art Studio",
+      "image": "https://picsum.photos/seed/art/800/400",
+      "organizerName": "Creative Ontario",
+      "ticketTypes": [
+        {
+          "id": "1",
+          "name": "Workshop Seat",
+          "price": 75,
+          "available": 30
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Java and Cloud Meetup",
+      "description": "Beginner-friendly talks about Java APIs and cloud deployment.",
+      "category": "Technology",
+      "date": "2026-07-21",
+      "time": "06:30 PM",
+      "location": "Toronto, ON",
+      "venue": "Innovation Hub",
+      "image": "https://picsum.photos/seed/java/800/400",
+      "organizerName": "Toronto Developer Group",
+      "ticketTypes": [
+        {
+          "id": "1",
+          "name": "Admission",
+          "price": 0,
+          "available": 80
+        }
+      ]
+    }
+  ],
+  "bookings": [
+    {
+      "id": "1",
+      "userId": "user1",
+      "eventId": "4",
+      "eventTitle": "Modern Art Workshop",
+      "eventDate": "2026-09-12",
+      "tickets": [
+        {
+          "type": "Workshop Seat",
+          "quantity": 1,
+          "price": 75
+        }
+      ],
+      "attendees": [
+        {
+          "name": "John Doe",
+          "email": "john@example.com",
+          "phone": "4165551234"
+        }
+      ],
+      "totalAmount": 75,
+      "status": "confirmed",
+      "bookingDate": "2026-07-18",
+      "referenceNumber": "BK123456"
+    }
+  ]
+}

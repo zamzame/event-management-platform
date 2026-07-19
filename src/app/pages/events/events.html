@@ -1,0 +1,79 @@
+<section class="page-container">
+  <div class="page-heading">
+    <div>
+      <h1>Discover Events</h1>
+      <p>Find an event and reserve your tickets.</p>
+    </div>
+  </div>
+  <div class="filters">
+    <label>Search<input [(ngModel)]="searchText" placeholder="Search by event title" /></label>
+    <label
+      >Category<select [(ngModel)]="selectedCategory">
+        <option>All</option>
+        <option>Technology</option>
+        <option>Music</option>
+        <option>Sports</option>
+        <option>Arts</option>
+      </select></label
+    >
+    <label
+      >Date<select [(ngModel)]="selectedDate">
+        <option>All</option>
+        <option>Upcoming</option>
+        <option>This Week</option>
+        <option>This Month</option>
+      </select></label
+    >
+    <label
+      >Price<select [(ngModel)]="selectedPrice">
+        <option>All</option>
+        <option>Free</option>
+        <option>Under $50</option>
+        <option>$50+</option>
+      </select></label
+    >
+    <label
+      >Sort by<select [(ngModel)]="sortBy">
+        <option value="date">Date</option>
+        <option value="price">Price</option>
+      </select></label
+    >
+  </div>
+  @if (loading) {
+    <p class="message">Loading events...</p>
+  }
+  @if (errorMessage) {
+    <p class="message error">{{ errorMessage }}</p>
+  }
+  @if (!loading && !errorMessage && filteredEvents.length === 0) {
+    <p class="message">No events found.</p>
+  }
+  <div class="event-grid">
+    @for (event of filteredEvents; track event.id) {
+      <article class="event-card">
+        <img [src]="event.image" [alt]="event.title" />
+        <div class="card-body">
+          <div class="title-row">
+            <h2>{{ event.title }}</h2>
+            <button
+              class="favorite"
+              type="button"
+              (click)="toggleFavorite(event.id)"
+              [attr.aria-label]="'Favourite ' + event.title"
+            >
+              {{ favorites.includes(event.id) ? '♥' : '♡' }}
+            </button>
+          </div>
+          <span class="category">{{ event.category }}</span>
+          <p><strong>Date:</strong> {{ event.date | date: 'mediumDate' }}</p>
+          <p><strong>Location:</strong> {{ event.location }}</p>
+          <p>
+            <strong>From:</strong>
+            {{ lowestPrice(event) === 0 ? 'Free' : (lowestPrice(event) | currency: 'CAD') }}
+          </p>
+          <a class="primary-link" [routerLink]="['/events', event.id]">View Details</a>
+        </div>
+      </article>
+    }
+  </div>
+</section>

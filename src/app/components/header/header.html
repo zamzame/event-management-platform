@@ -1,0 +1,10 @@
+<header class="site-header">
+  <a class="brand" routerLink="/events">EventHub</a>
+  <nav aria-label="Main navigation">
+    <a routerLink="/events" routerLinkActive="active">Events</a>
+    <a routerLink="/profile" routerLinkActive="active">Profile</a>
+    <button type="button" (click)="themeService.toggleTheme()">
+      {{ themeService.isDarkMode() ? 'Light Mode' : 'Dark Mode' }}
+    </button>
+  </nav>
+</header>
