@@ -1,4 +1,36 @@
 <section class="page-container">
-  <h1>Event Details</h1>
-  <p>The Selected event etails will be will be here.</p>
+  @if (loading) {
+    <p class="message">Loading event details...</p>
+  }
+  @if (errorMessage) {
+    <p class="message error">{{ errorMessage }}</p>
+  }
+  @if (event) {
+    <a routerLink="/events">← Back to events</a>
+    <article class="details-card">
+      <img [src]="event.image" [alt]="event.title" />
+      <div class="details-content">
+        <span class="category">{{ event.category }}</span>
+        <h1>{{ event.title }}</h1>
+        <p>{{ event.description }}</p>
+        <div class="info-grid">
+          <p><strong>Date:</strong><br />{{ event.date | date: 'fullDate' }}</p>
+          <p><strong>Time:</strong><br />{{ event.time }}</p>
+          <p><strong>Location:</strong><br />{{ event.venue }}, {{ event.location }}</p>
+          <p><strong>Organizer:</strong><br />{{ event.organizerName }}</p>
+        </div>
+        <h2>Ticket Types</h2>
+        <div class="tickets">
+          @for (ticket of event.ticketTypes; track ticket.id) {
+            <div>
+              <strong>{{ ticket.name }}</strong
+              ><span>{{ ticket.price === 0 ? 'Free' : (ticket.price | currency: 'CAD') }}</span
+              ><small>{{ ticket.available }} available</small>
+            </div>
+          }
+        </div>
+        <a class="button-link" [routerLink]="['/booking', event.id]">Book Tickets</a>
+      </div>
+    </article>
+  }
 </section>
