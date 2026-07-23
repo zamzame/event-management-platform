@@ -8,12 +8,14 @@ import { EventService } from '../../services/event.service';
   imports: [CommonModule, RouterLink],
   templateUrl: './event-details.html',
 })
+
 export class EventDetails implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly eventService = inject(EventService);
   event?: EventItem;
   loading = true;
   errorMessage = '';
+  
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id') ?? '';
     this.eventService.getEventById(id).subscribe({

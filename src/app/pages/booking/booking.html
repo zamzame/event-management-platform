@@ -1,0 +1,108 @@
+<section class="page-container booking-page">
+  @if (loading) {
+    <p class="message">Loading booking...</p>
+  }
+  @if (errorMessage) {
+    <p class="message error">{{ errorMessage }}</p>
+  }
+  @if (event && currentStep < 4) {
+    <h1>Book Tickets</h1>
+    <p>{{ event.title }}</p>
+    <div class="progress">
+      <span [class.active]="currentStep >= 1">1. Tickets</span
+      ><span [class.active]="currentStep >= 2">2. Attendees</span
+      ><span [class.active]="currentStep >= 3">3. Confirmation</span>
+    </div>
+    <div class="booking-card">
+      @if (currentStep === 1) {
+        <h2>Select Tickets</h2>
+        <label
+          >Ticket type<select
+            [value]="selectedTypeId"
+            (change)="selectedTypeId = $any($event.target).value"
+          >
+            @for (ticket of event.ticketTypes; track ticket.id) {
+              <option [value]="ticket.id">
+                {{ ticket.name }} -
+                {{ ticket.price === 0 ? 'Free' : (ticket.price | currency: 'CAD') }}
+              </option>
+            }
+          </select></label
+        ><label
+          >Quantity<select [value]="quantity" (change)="changeQuantity($any($event.target).value)">
+            @for (number of [1, 2, 3, 4, 5]; track number) {
+              <option [value]="number">{{ number }}</option>
+            }
+          </select></label
+        >
+        <div class="total">Total: {{ totalAmount | currency: 'CAD' }}</div>
+      }
+      @if (currentStep === 2) {
+        <h2>Attendee Details</h2>
+        <form [formGroup]="attendeeForm">
+          <div formArrayName="attendees">
+            @for (attendee of attendees.controls; track $index) {
+              <fieldset [formGroupName]="$index">
+                <legend>Attendee {{ $index + 1 }}</legend>
+                <label
+                  >Name<input formControlName="name" />
+                  @if (attendee.get('name')?.touched && attendee.get('name')?.invalid) {
+                    <small>Name is required.</small>
+                  }</label
+                ><label
+                  >Email<input formControlName="email" type="email" />
+                  @if (attendee.get('email')?.touched && attendee.get('email')?.invalid) {
+                    <small>Enter a valid email.</small>
+                  }</label
+                ><label
+                  >Phone<input formControlName="phone" />
+                  @if (attendee.get('phone')?.touched && attendee.get('phone')?.invalid) {
+                    <small>Enter 10 to 15 digits.</small>
+                  }
+                </label>
+              </fieldset>
+            }
+          </div>
+        </form>
+      }
+      @if (currentStep === 3) {
+        <h2>Booking Summary</h2>
+        <p><strong>Event:</strong> {{ event.title }}</p>
+        <p><strong>Date:</strong> {{ event.date | date: 'mediumDate' }}</p>
+        <p><strong>Tickets:</strong> {{ quantity }} × {{ selectedTicketType?.name }}</p>
+        <p><strong>Total:</strong> {{ totalAmount | currency: 'CAD' }}</p>
+        <h3>Attendees</h3>
+        <ul>
+          @for (attendee of attendees.getRawValue(); track attendee.email) {
+            <li>{{ attendee.name }} — {{ attendee.email }} — {{ attendee.phone }}</li>
+          }
+        </ul>
+      }
+      <div class="actions">
+        @if (currentStep > 1) {
+          <button class="secondary" type="button" (click)="previousStep()">Back</button>
+        }
+        @if (currentStep < 3) {
+          <button type="button" (click)="nextStep()">Continue</button>
+        } @else {
+          <button type="button" [disabled]="submitting" (click)="confirmBooking()">
+            {{ submitting ? 'Saving...' : 'Confirm Booking' }}
+          </button>
+        }
+      </div>
+    </div>
+  }
+
+  
+  @if (currentStep === 4) {
+    <div class="success-card">
+      <div class="success-icon">✓</div>
+      <h1>Booking Confirmed!</h1>
+      <p>
+        Your booking reference is <strong>{{ referenceNumber }}</strong
+        >.
+      </p>
+      <a class="button-link" routerLink="/my-bookings">View My Bookings</a>
+    </div>
+  }
+</section>

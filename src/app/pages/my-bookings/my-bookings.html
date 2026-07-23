@@ -1,0 +1,47 @@
+<section class="page-container">
+  <div class="page-heading">
+    <div>
+      <h1>My Bookings</h1>
+      <p>Review and manage your ticket bookings.</p>
+    </div>
+    <label
+      >Show<select [(ngModel)]="filter">
+        <option>Upcoming</option>
+        <option>Past</option>
+      </select></label
+    >
+  </div>
+  @if (successMessage) {
+    <p class="notice success">{{ successMessage }}</p>
+  }
+  @if (errorMessage) {
+    <p class="notice error">{{ errorMessage }}</p>
+  }
+  @if (loading) {
+    <p class="message">Loading bookings...</p>
+  }
+  @if (!loading && filteredBookings.length === 0) {
+    <p class="empty">No bookings yet for this filter.</p>
+  }
+  <div class="booking-list">
+    @for (booking of filteredBookings; track booking.id) {
+      <article>
+        <div>
+          <h2>{{ booking.eventTitle }}</h2>
+          <p>{{ booking.eventDate | date: 'fullDate' }}</p>
+          <p>
+            <strong>Tickets:</strong> {{ booking.tickets[0].quantity }} · <strong>Total:</strong>
+            {{ booking.totalAmount | currency: 'CAD' }}
+          </p>
+          <p><strong>Reference:</strong> {{ booking.referenceNumber }}</p>
+        </div>
+        <div class="status-area">
+          <span [class.cancelled]="booking.status === 'cancelled'">{{ booking.status }}</span>
+          @if (booking.status === 'confirmed') {
+            <button type="button" (click)="cancelBooking(booking)">Cancel Booking</button>
+          }
+        </div>
+      </article>
+    }
+  </div>
+</section>
