@@ -10,6 +10,7 @@ import { EventService } from '../../services/event.service';
   imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './events.html',
 })
+
 export class Events implements OnInit {
   private readonly eventService = inject(EventService);
   events: EventItem[] = [];

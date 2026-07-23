@@ -4,4 +4,5 @@ import { Component } from '@angular/core';
   selector: 'app-home',
   templateUrl: './home.html',
 })
+
 export class Home {}
